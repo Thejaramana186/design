@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="upload-section">
+    <h2>Upload Your Design</h2>
+    <div class="upload-area" id="uploadArea">
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div class="upload-prompt">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <p>Click to upload or drag and drop</p>
+            <p class="text-muted">PNG, JPG, BMP, TIF (max 16MB)</p>
+        </div>
+    </div>
+    <button id="uploadBtn" class="btn btn-primary">Open in Editor</button>
+</div>
+
+<div class="features-section">
+    <h2>Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>Region Selection</h3>
+            <p>Select any area using rectangle, polygon, or magic select tools</p>
+        </div>
+        <div class="feature-card">
+            <h3>Region Replacement</h3>
+            <p>Replace selected regions with other images seamlessly</p>
+        </div>
+        <div class="feature-card">
+            <h3>Advanced Editing</h3>
+            <p>Crop, resize, rotate, adjust colors, apply filters</p>
+        </div>
+        <div class="feature-card">
+            <h3>Loom Formats</h3>
+            <p>Convert to 240, 480, 600, 900, 1200 pick formats</p>
+        </div>
+        <div class="feature-card">
+            <h3>Multiple Exports</h3>
+            <p>Export as BMP (1-bit, 8-bit, 24-bit), PNG, punchcard</p>
+        </div>
+        <div class="feature-card">
+            <h3>Layer Support</h3>
+            <p>Work with multiple layers like professional editors</p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+{% endblock %}

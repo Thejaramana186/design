@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Image Editor - Handloom Design{% endblock %}
+
+{% block content %}
+<div class="editor-container">
+    <div class="toolbar">
+        <div class="tool-group">
+            <button class="tool-btn" id="selectTool" title="Select Tool">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                </svg>
+            </button>
+            <button class="tool-btn" id="magicSelectTool" title="Magic Select">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                </svg>
+            </button>
+            <button class="tool-btn" id="replaceTool" title="Replace Region">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                </svg>
+            </button>
+            <button class="tool-btn" id="cloneTool" title="Clone Stamp">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <circle cx="12" cy="12" r="10"/>
+                    <circle cx="12" cy="12" r="4"/>
+                </svg>
+            </button>
+        </div>
+        <div class="tool-group">
+            <button class="tool-btn" id="cropTool" title="Crop">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M6.13 1L6 16a2 2 0 0 0 2 2h15"/>
+                    <path d="M1 6.13L16 6a2 2 0 0 1 2 2v15"/>
+                </svg>
+            </button>
+            <button class="tool-btn" id="rotateTool" title="Rotate">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+                </svg>
+            </button>
+        </div>
+        <div class="tool-group">
+            <button class="tool-btn" id="brightnessBtn" title="Brightness">B</button>
+            <button class="tool-btn" id="contrastBtn" title="Contrast">C</button>
+            <button class="tool-btn" id="blurBtn" title="Blur">Bl</button>
+        </div>
+        <div class="tool-group">
+            <button class="btn btn-primary" id="saveBtn">Save</button>
+            <button class="btn btn-secondary" id="exportBtn">Export</button>
+        </div>
+    </div>
+
+    <div class="editor-workspace">
+        <div class="canvas-area">
+            <canvas id="mainCanvas"></canvas>
+            <canvas id="selectionCanvas"></canvas>
+        </div>
+
+        <div class="sidebar">
+            <div class="panel">
+                <h3>Layers</h3>
+                <div id="layersPanel" class="layers-list"></div>
+                <button class="btn btn-small" id="addLayerBtn">Add Layer</button>
+            </div>
+
+            <div class="panel">
+                <h3>Properties</h3>
+                <div id="propertiesPanel">
+                    <div class="property-row">
+                        <label>Opacity:</label>
+                        <input type="range" id="opacitySlider" min="0" max="100" value="100">
+                        <span id="opacityValue">100%</span>
+                    </div>
+                    <div class="property-row">
+                        <label>Feather:</label>
+                        <input type="range" id="featherSlider" min="0" max="20" value="5">
+                        <span id="featherValue">5px</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Replacement Image</h3>
+                <input type="file" id="replacementInput" accept="image/*" hidden>
+                <button class="btn btn-small" id="loadReplacementBtn">Load Image</button>
+                <div id="replacementPreview"></div>
+            </div>
+
+            <div class="panel">
+                <h3>Format Conversion</h3>
+                <select id="formatSelect" class="form-control">
+                    <option value="240">240 Picks</option>
+                    <option value="480">480 Picks</option>
+                    <option value="600">600 Picks</option>
+                    <option value="900">900 Picks</option>
+                    <option value="1200">1200 Picks</option>
+                </select>
+                <button class="btn btn-small" id="convertFormatBtn">Convert</button>
+            </div>
+
+            <div class="panel">
+                <h3>Export Options</h3>
+                <button class="btn btn-small" id="export1bitBtn">1-bit BMP</button>
+                <button class="btn btn-small" id="export8bitBtn">8-bit BMP</button>
+                <button class="btn btn-small" id="export24bitBtn">24-bit BMP</button>
+                <button class="btn btn-small" id="exportPunchcardBtn">Punchcard</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <div id="modalBody"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}
