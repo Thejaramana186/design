@@ -1,6 +1,29 @@
-node_modules
-.env
+# Python
 venv/
 __pycache__/
 *.pyc
+
+# Environment Files
 .env
+*.env
+
+# Node
+node_modules/
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# Byte-compiled
+*.pyo
+*.pyd
+
+# PyInstaller
+*.spec
+
+# Logs
+*.log
+
+# IDE Files
+.vscode/
+.idea/
